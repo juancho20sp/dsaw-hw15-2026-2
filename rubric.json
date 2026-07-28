@@ -1,0 +1,31 @@
+{
+  "name": "HW15 — Security Audit + Final Deployment",
+  "homeworkNumber": 15,
+  "structure": {
+    "maxPoints": 20,
+    "requiredFiles": [
+      { "path": "security-audit.md", "description": "Completed security audit checklist with justifications", "points": 12 },
+      { "path": "deployment.txt", "description": "Final Vercel deployment URL", "points": 8 }
+    ],
+    "requiredFolders": []
+  },
+  "quality": {
+    "maxPoints": 20,
+    "checks": ["eslint"]
+  },
+  "deployment": {
+    "maxPoints": 20,
+    "type": "vercel"
+  },
+  "acceptance": {
+    "maxPoints": 40,
+    "sourcePaths": ["security-audit.md"],
+    "criteria": [
+      "security-audit.md is a completed checklist that addresses at minimum: XSS prevention, NoSQL injection prevention, CORS configuration, input validation, and environment variable usage",
+      "Each checklist item has a justification: the student explains HOW they addressed the issue (not just 'yes/no'), citing specific code they wrote",
+      "The helmet middleware (or equivalent security headers) is present and configured in the Express server",
+      "All user inputs that reach the database are validated server-side before being saved — not just client-side",
+      "No secrets (API keys, DB connection strings, JWT secrets) are hardcoded in the source code — all are in environment variables"
+    ]
+  }
+}
